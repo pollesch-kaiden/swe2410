@@ -1,0 +1,4 @@
+com\lpfactor\LPFRequest.class
+com\lpfactor\ComputeLPF.class
+com\lpfactor\DatabaseDumpingHandler.class
+com\lpfactor\LPFRequestHandler.class

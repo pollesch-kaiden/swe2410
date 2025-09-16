@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<GridPane alignment="center" onKeyPressed="#onKeyPressed" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="coconuts.BeachController">
+    <columnConstraints>
+      <ColumnConstraints minWidth="10.0" prefWidth="200.0" />
+        <ColumnConstraints />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints />
+    </rowConstraints>
+    <children>
+      <VBox alignment="CENTER" prefHeight="600.0" prefWidth="154.0" style="-fx-background-color: lightblue;">
+         <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" prefWidth="200.0" text="ScoreBoard" textAlignment="CENTER" underline="true">
+               <font>
+                  <Font size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label alignment="CENTER" prefHeight="21.0" prefWidth="200.0" text="Coconuts Shot Down">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </Label>
+            <Label fx:id="coconutsShotDown" alignment="CENTER" prefWidth="200.0" text="0">
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </Label>
+            <Label alignment="CENTER" prefHeight="21.0" prefWidth="200.0" text="Coconuts Hit Beach">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </Label>
+            <Label fx:id="coconutsHitBeach" alignment="CENTER" prefWidth="200.0" text="0">
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+            </Label>
+         </children>
+      </VBox>
+        <VBox fx:id="skyAndSand" prefHeight="600.0" prefWidth="600.0" GridPane.columnIndex="1">
+            <children>
+                <Pane id="theSky" fx:id="skyPane" prefHeight="550.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to bottom right, derive(skyblue, 20%), derive(skyblue, -40%));">
+                    <children>
+                        <Label layoutX="50.0" layoutY="550.0" scaleZ="2.0" text="Press arrow keys to move coconut" textFill="darkred" translateZ="1.0">
+                            <font>
+                                <Font name="Poor Richard" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </Pane>
+                <Pane id="theBeach" fx:id="theBeach" prefHeight="50.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to bottom right, derive(tan, 30%), derive(tan, -50%));" />
+            </children>
+        </VBox>
+    </children>
+</GridPane>
