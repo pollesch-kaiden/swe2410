@@ -95,3 +95,90 @@ Frequent Issues
 ---------------
 
 *   **When I try to run the program I get a message like “Module javafx.controls not found.”** This likely means you need to update the VM Options in the run configuration to match the path to your installed copy of JavaFX.
+
+
+# SWE 2410, Lab 4: Planting the Garden
+
+* Implement the system you specified in [the previous lab](../3). All team members must contribute to this implementation. Be sure to fix any issues identified by your instructor during their review of the previous lab.
+* You can use SceneBuilder to update the `bee_simulator.fxml` file or you can edit it directly. If you edit it directly, be careful; errors from loading broken `.fxml` files are often vague. Rebuild your solution after each small change to make sure the program still runs.
+* Randomly generate the locations of the bees and flowers. Ask if you need help with this!
+* Allow the user to adjust the number of bees and flowers. The user should be able to enter 0 for both, and allow at least 100 of each. Note the default will be the same as in the previous lab. A slider is a good way to implement this feature, but a simple text box is fine. Just ensure that the default for either the slider or the text box matches the default numbers defined in the previous lab.
+* Your implementation will have a number of parameters that are somewhat arbitrary such as how far a bee moves on each step and how much energy is drained when a bee encounters a “bad” flower. Experiment with different values so a simulation with a reasonable number of bees and flowers illustrates all of the behaviors and all bees die off within about 30 seconds (while pressing the arrow key continuously). As an example of a parameter that might need adjusting, if bees gain too much energy from flowers then the bees will never die, but if they lose too much while flying between flowers then they die too quickly.
+* Check that your user experience is reasonable. For example, the number of bees and flowers should be adjustable on the main screen, either with a text box with a default or a slider. Ensure focus is on the right element so pressing the arrow key does not require clicking somewhere else first. The image legend (showing types of bees and flowers) should be placed (possibly in a separate window) so that the garden space is as large as possible. In general, ensure the program’s user experience is consistent with what you would expect on Windows. To make this happen, you will want to call
+  `setFocusTraversable(true)` and `requestFocus` on the main panel after responding to user input changing the number of bees and flowers.
+* Check that your solution meets your instructor’s coding standard. Document responsibilities for classes, but you do *not* have to write Javadoc for methods.
+* Check your project in to the Git repository as in the previous lab. Remember all changes need to be committed and pushed to the **main** branch.
+* Check out your project in a **new** folder and ensure it builds. This helps ensure you did not fail to check in a critical file and that files are in the correct location. Mistakes in this often lead to losing points for easily-corrected issues.
+* When you are finished, create a **`PDF`** containing the following:
+
+  + An updated domain diagram capturing any domain level attributes and operations in addition to the classes. You do *not* have to document everything. In particular, do *not* document `Main.java`, container types, JavaFX classes, or other elements that are important to developers rather than users. Do *not* use reverse-engineering to generate this diagram.
+  + A paragraph describing any significant changes to the design such as classes you added. Recall that you do not have to introduce design patterns into this lab.
+  + Screen shots of solution in action. You do not have to capture every behavior, but do capture that bees move in the correct directions and that they change energy levels. Be sure to describe what the screen shots show. Also include one or more screen shots, with many flowers and bees, that show how a botanist might use the program to answer their questions.
+  + A paragraph describing who implemented which portions of the system.
+  + A discussion of any known problems, either in the implementation or the design. Typically, documenting known problems reduces the penalty.
+
+You will upload this PDF to Canvas. You can use MSWord or similar tools to create the PDF.
+
+See Canvas for any additional submission instructions.
+
+
+# SWE 2410, Lab 5: Decorating the Garden
+
+For this lab, you will introduce the Decorator Pattern into the bees and
+garden system you wrote for [the previous lab](../4). Each team member must
+introduce at least one decorator, but you can implement additional decorators
+if you like. Be sure to fix issues identified in the previous lab as well. The
+intent is that this would be done using the same groups as the previous lab;
+if this would be difficult for you, talk to your instructor as soon as
+possible.
+
+At a minimum, each group must use the Decorator Pattern for *one* of the following:
+
+* Modify the flower class(es) to use decorators to implement providing
+  energy, draining energy, and varying the behavior over time.
+* Modify the bee class(es) to use decorators to capture how the bees move
+  differently.
+* Introduce a pollinator bee that makes a flower “go to seed” so it no
+  longer provides energy or drains energy from other bees.
+
+In each case, the decorator should include modifying the image to capture
+the changes or differences. If you used the Strategy Pattern in the
+previous lab for your chosen modification, you will need to remove the
+Strategy Pattern code, or choose a different modification.
+
+As stated above, your group must implement at least one of the decorators in
+the previous group. Your group could implement multiple ones, or they could
+use the Decorator Pattern to introduce one or more of the following:
+
+* Add decorations to the garden in the form of trees and weeds. This would
+  be controlled by the user in some reasonable way such as sliders
+  indicating the number of each.
+* Modify the bee’s image to show that it has low energy and is about to
+  perish. This could be shown visually by overlaying graphics or adding
+  visual elements such as thermometers.
+
+Each student in the group must implement at least one, distinct decorator.
+When applying the decorator pattern, do not forget that the object being
+decorated *must* be an `interface` class. Suppose your interface has concrete
+implementations A and B, and suppose A and B have common methods. You could
+create an abstract class derived from the interface and derive A and B from
+that abstract class; this would give you somewhere to put the common
+method. In addition, be sure the generic decorator has “decorator” in the
+class name to make it obvious where you are applying the pattern.
+
+## Submission
+
+* Ensure that your user experience is still appropriate. This includes making
+  it easy for your instructor to verify the new features in half a minute or so.
+* As for the previous lab, meet your instructor’s coding standard. At a minimum,
+  your classes must include documentation about their responsibilities.
+* Push your changes to your Git repository, continuing to work on the **main** branch.
+* When you are finished, create a **`PDF`** capturing what you accomplished. Your instructor may have specific requirements to meet, but if the instructor does not specify then your PDF must contain the following:
+
+  + A minimal-solution diagram capturing the domain level classes (with attributes and operations) and including how you implemented the Decorator Pattern. As before, do not include the `Main` class or JavaFX classes, and do not reverse-engineer your solution to create this diagram.
+  + Screen shots of your solution in action. You do not have to capture every behavior, but do capture that bees move in the correct directions and that they change energy levels. Be sure to describe what the screen shots show.
+  + A paragraph describing who implemented which decorator or decorators and your experience with doing that implementation.
+  + A discussion of any known problems, either in the implementation or the design. Typically, documenting known problems reduces the penalty.
+    You can use MSWord or similar tools to create the PDF. Upload it to Canvas when done.
+* See Canvas for any additional submission instructions.
+
